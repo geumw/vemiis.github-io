@@ -451,13 +451,16 @@ footer {
 
     <!-- https://vkvideo.ru/video638900778_456239308 -->
     <video
-        class="main-gif"
-        src="images/main.mp4"
-	autoplay
-	muted
-	loop
-	playsinline>
-    </video>
+    class="main-gif"
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    preload="auto"
+>
+    <source src="images/main.mp4" type="video/mp4">
+</video>
 
     <div class="gif-caption">
            ⋆｡°✩  добро пожаловать во вселенную вэмис  ✩°｡⋆
@@ -782,7 +785,23 @@ function showProfiles() {
     });
 
 }
+/* MOBILE VIDEO AUTOPLAY */
 
+document.addEventListener("DOMContentLoaded", function () {
+
+    const video = document.querySelector(".main-gif");
+
+    if (video) {
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+
+        video.play().catch(error => {
+            console.log("Autoplay was blocked:", error);
+        });
+    }
+
+});
 </script>
 
 </body>
